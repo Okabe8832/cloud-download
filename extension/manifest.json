@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "云下载接管 · rclone",
+  "version": "0.7.0",
+  "minimum_chrome_version": "116",
+  "description": "捕获网页触发的下载，暂停等待确认，并通过本地程序交给 rclone。",
+  "permissions": ["downloads", "storage", "nativeMessaging"],
+  "background": {"service_worker": "background.js", "type": "module"},
+  "action": {"default_popup": "panel.html", "default_title": "云下载接管"},
+  "options_page": "panel.html"
+}

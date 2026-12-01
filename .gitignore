@@ -1,0 +1,20 @@
+# Local development and build output
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+*.egg-info/
+build/
+dist/
+*.zip
+coverage/
+# Never publish runtime settings or credentials
+.env
+rclone.conf
+settings.json
+settings.previous.json
+request.json
+status.json
+# Legacy working prototype, retained locally for the existing Chrome install
+/chrome-cloud-download/
+/rclone-cloud-bridge/
