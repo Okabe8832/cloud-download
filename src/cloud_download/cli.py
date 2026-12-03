@@ -175,7 +175,7 @@ def main():
     os.umask(0o077)
     parser=argparse.ArgumentParser(prog='cloud-download',description='Cloud Download · 跨平台安装与诊断')
     parser.add_argument('--version',action='version',version=__version__)
-    sub=parser.add_subparsers(dest='command',required=True)
+    sub=parser.add_subparsers(dest='command')
     for name in ('setup','configure'):
         p=sub.add_parser(name,help='安装/升级和交互配置')
         for arg in ('rclone','rclone-config','remote','destination','extension-id','google-drive-remote'):p.add_argument('--'+arg)
@@ -186,9 +186,19 @@ def main():
     sub.add_parser('cancel',help='取消后台传输，保留原浏览器下载').add_argument('task_id')
     sub.add_parser('uninstall',help='注销入口，保留配置及历史').add_argument('--yes',action='store_true')
     sub.add_parser('google-drive',help='打开 rclone 配置向导，按需配置 Google Drive')
+    from . import outbound
+    outbound.add_parser(sub)
     args=parser.parse_args()
     try:
-        if args.command in ('setup','configure'): setup(args)
+        if args.command is None:
+            print('Cloud Download\n1. 安装/配置\n2. 迁出到工作站\n3. 查看任务\n4. 检查环境\nq. 退出')
+            choice=prompt('请选择','2')
+            if choice=='q':return 0
+            command={'1':'setup','2':'outbound','3':'tasks','4':'doctor'}.get(choice)
+            if not command:raise ValueError('请输入有效菜单编号。')
+            args=parser.parse_args([command])
+        if args.command=='outbound': return outbound.main(args)
+        elif args.command in ('setup','configure'): setup(args)
         elif args.command=='doctor': return doctor(args.json)
         elif args.command=='tasks': tasks(args.json)
         elif args.command=='cancel':

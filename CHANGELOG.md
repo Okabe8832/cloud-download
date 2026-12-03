@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.0 — interactive outbound handoff, unreleased
+
+- 主脚本无参数时显示菜单，可直接选择迁出。
+- 增加 SSH 参数填写/简单命令解析、在线目录浏览及离线方案保存。
+- 支持本次输入密码，凭据不写配置和交付报告。
+- 确认传输方式与原格式保留，区分模拟与正式执行。
+- 成功、取消、失败生成本地交付报告，用户仍需到服务器确认。
+
+## 0.8.0 — workstation export prototype, unreleased
+
+- 增加 outbound template / plan / check / run。
+- 通过已有 rclone 来源直接复制到 SFTP 工作站，配置不保存密码。
+- 强制 known_hosts 校验，使用临时环境配置目标，不修改 rclone.conf。
+- 增加单文件/目录语义、只读预检、在线 dry-run、进度、取消和大小校验。
+- 尚无真实 SSH 工作站验收；本版先在本地开发，不自动发布 GitHub。
+
 ## 0.7.0 — Windows / Linux preview, unreleased
 
 - 增加 PowerShell 和 Linux 安装入口，共用双路线配置向导。

@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "name": "lab-workstation",
+  "source": "my_cloud:/datasets/",
+  "sourceKind": "directory",
+  "target": {
+    "host": "workstation.invalid",
+    "port": 22,
+    "user": "CHANGE_ME",
+    "directory": "/data/CHANGE_ME",
+    "knownHostsFile": "~/.ssh/known_hosts",
+    "auth": "agent",
+    "keyFile": null
+  }
+}

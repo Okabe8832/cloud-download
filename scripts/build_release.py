@@ -18,6 +18,7 @@ for folder in folders:
     files.extend(p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc')
 for path in files:
     assert not path.is_symlink(), f'Symlink not allowed: {path}'
+    assert not path.name.endswith('.outbound.local.json'), f'Local workstation profile in release tree: {path}'
     assert path.name not in ('rclone.conf','settings.json','request.json','status.json','.env'), f'Private data in release tree: {path}'
 archives=[]
 for name,selection,prefix in (
