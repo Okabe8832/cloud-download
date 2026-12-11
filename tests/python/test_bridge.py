@@ -95,6 +95,31 @@ class BridgeTests(unittest.TestCase):
         self.assertEqual([command[0] for command in commands],['lsf','lsjson','moveto'])
         self.assertIn('--size',start.call_args.args[0])
         self.assertEqual([e['stage'] for e in state['events']],['destination_check','source_connect','streaming','upload_finishing','size_check','finalizing','webdav_complete'])
+    def test_browser_size_allows_stream_without_content_length(self):
+        self.task['totalBytes']=4
+        state,start,commands=self.run_worker(length=None)
+        self.assertEqual(state['status'],'completed')
+        self.assertEqual(state['sizeSource'],'chrome-download')
+        self.assertIn('--size',start.call_args.args[0])
+    def test_wrong_browser_size_cannot_finalize(self):
+        self.task['totalBytes']=8
+        state,_,commands=self.run_worker(length=None)
+        self.assertEqual(state['status'],'failed')
+        self.assertNotIn('moveto',[c[0] for c in commands])
+    def test_invalid_browser_size_is_rejected(self):
+        self.task['totalBytes']=True
+        state,start,_=self.run_worker(length=None)
+        self.assertEqual(state['status'],'failed');start.assert_not_called()
+    def test_response_header_takes_priority_over_browser_hint(self):
+        self.task['totalBytes']=99
+        state,_,_=self.run_worker(length='4')
+        self.assertEqual(state['status'],'completed')
+        self.assertEqual(state['sizeSource'],'response-header')
+    def test_smaller_browser_size_cannot_finalize(self):
+        self.task['totalBytes']=2
+        state,_,commands=self.run_worker(length=None)
+        self.assertEqual(state['status'],'failed')
+        self.assertNotIn('moveto',[c[0] for c in commands])
     def test_unknown_size_rejected_without_upload(self):
         state,start,_=self.run_worker(length=None)
         self.assertEqual(state['status'],'failed');start.assert_not_called()

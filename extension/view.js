@@ -36,7 +36,7 @@ export function friendlyError(task) {
     DESTINATION_INVALID:'保存位置与本地配置不一致，请检查连接或重新运行配置向导。',
     DESTINATION_ROOT:'请先选择具体的保存目录，再重试此任务。',
     DESTINATION_UNAVAILABLE:'保存目录无法访问。请检查目录和 CloudDrive2 连接。',
-    SOURCE_SIZE_UNKNOWN:'暂不支持这个下载来源，请继续下载到电脑。',
+    SOURCE_SIZE_UNKNOWN:'服务器和浏览器均未提供文件大小，暂未开始传输。请保留下载任务并提供下载页面排查。',
     SOURCE_TRUNCATED:'下载连接提前断开，请重新从网页发起下载。',
     SOURCE_SIZE_MISMATCH:'下载内容发生变化，请重新从网页发起下载。',
     RCLONE_FAILED:'文件传输中断，请检查 CloudDrive2 的连接和可用空间。',

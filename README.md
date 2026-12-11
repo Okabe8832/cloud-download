@@ -2,7 +2,7 @@
 
 在电脑上配置 rclone 与 CloudDrive2，用于 Google Drive 文件迁移，或通过 Chrome 插件接管网页下载。
 
-**macOS / Windows / Linux 公开预览版 · 0.9.0 · MIT**
+**macOS / Windows / Linux 公开预览版 · 0.9.1 · MIT**
 
 本项目包含 Chrome 扩展、Python 本地程序及安装向导。已有原型在 Apple Silicon Mac 上跑通 GitHub Release 文件传输；本次通用安装版本仍需真实用户验收。Intel Mac 尚未实机验证。Windows 和 Linux 已实现安装适配，但尚未在真实系统中完成 Chrome 和云盘验收。GitHub Actions 已配置三平台测试，尚未远程运行。
 
@@ -92,7 +92,7 @@ macOS/Linux 的命令安装到 `~/.local/bin/cloud-download`；Windows 安装到
 
 ## 支持范围
 
-- 支持带 `Content-Length` 的 GitHub 公开 Release 附件、归档及 raw 文件；不是通用网站下载器。归档没有长度时会拒绝。
+- 支持已适配的 GitHub 公开 Release 附件、归档及 raw 文件；不是通用网站下载器。优先使用来源响应的 `Content-Length`；缺少该响应头时，可使用 Chrome 提供的正整数文件大小，并核对实际读取量。两端都没有可用大小时仍拒绝，大小不匹配时不完成最终文件命名。
 - 不采集 Cookie、Authorization 或 POST 正文；不支持私有仓库、登录下载、一次性链接保证或 `blob:` 文件。
 - Chrome 下载开始后才尝试暂停。很小的文件可能提前完成，不能保证浏览器零字节落盘。
 - 源文件通过有限缓冲传给 rclone，不保存完整本地副本。**CloudDrive2 的缓存仍可能占用磁盘，本项目没有限制整条链路的磁盘占用。**

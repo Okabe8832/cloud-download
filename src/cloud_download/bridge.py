@@ -95,6 +95,7 @@ def validate_task(task):
     except ValueError as error:
         raise BridgeError(str(error), 'DESTINATION_INVALID', '请在 configure 中选择目录，再回插件检查连接。')
     return {'taskId': task['taskId'], 'url': task['url'], 'filename': name,
+            'totalBytes': task.get('totalBytes', -1),
             'destination': dest}
 
 
@@ -255,11 +256,16 @@ def worker(task_id):
             if mime in ('text/html', 'application/xhtml+xml', 'application/json'):
                 raise BridgeError('来源返回网页或接口响应，未作为文件上传。')
             length = response.headers.get('Content-Length')
-            # Unknown-size streams can force whole-file buffering on some WebDAV
-            # backends. Do not substitute the browser's possibly stale size.
-            if not length or not length.isdigit():
-                raise BridgeError('来源没有提供文件长度，本版暂不接管此下载。', 'SOURCE_SIZE_UNKNOWN', '为避免全文件缓存，请换用带长度的 GitHub Release 附件测试。')
-            total = int(length)
+            browser_size = task.get('totalBytes', -1)
+            if length and length.isascii() and length.isdigit():
+                total = int(length)
+                size_source = 'response-header'
+            elif type(browser_size) is int and 0 < browser_size <= 2**53 - 1:
+                total = browser_size
+                size_source = 'chrome-download'
+            else:
+                raise BridgeError('无法确定文件大小：服务器未提供长度，Chrome 也未提供可用大小。', 'SOURCE_SIZE_UNKNOWN', '这不是文件格式错误。请提供下载页面排查；原浏览器下载保留。')
+            update(sizeSource=size_source, totalBytes=total)
             cfg = settings()
             process = subprocess.Popen([cfg['rclone'], '--config', cfg['rcloneConfig'],
                 'rcat', temporary, '--size', str(total), '--buffer-size', '1M',
